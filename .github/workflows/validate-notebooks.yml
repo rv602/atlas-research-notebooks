@@ -46,10 +46,4 @@ jobs:
         continue-on-error: true
 
       - name: Check for hardcoded secrets
-        run: |
-          # Check for potential API keys (long hex strings that aren't common hashes)
-          if grep -rn --include="*.py" -E "api_key\s*=\s*['\"][a-f0-9]{20,}['\"]" --exclude-dir=.venv .; then
-            echo "WARNING: Possible hardcoded API keys detected. Use environment variables instead."
-            echo "See .env.example for the recommended pattern."
-            exit 1
-          fi
+        run: python .github/scripts/check_secrets.py
